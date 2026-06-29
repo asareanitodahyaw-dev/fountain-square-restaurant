@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fountain Square Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<script>
+  const whatsappNumber = "233556775501"; 
+</script>
+<a class="floating-whatsapp"
+   href="#"
+   onclick="openWhatsAppGeneral()"
+   target="_blank">
+   💬 Order on WhatsApp
+</a>
+<button disabled style="opacity:0.5;">
+  Pay Online (Coming Soon)
+</button>
+<div id="cart-panel" class="cart-panel">
+  <h3>Your Order</h3>
+  <div id="cart-items"></div>
+
+  <button onclick="sendCartToWhatsApp()">Send Order to WhatsApp</button>
+  <button onclick="clearCart()">Clear Cart</button>
+</div>
+<body>
+
+  <header>
+  <h1>Fountain Square Restaurant</h1>
+  <nav>
+    <a href="#" onclick="sendCartToWhatsApp()">Cart 🛒 (<span id="cart-count">0</span>)</a>
+    <a href="#" onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</a>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Menu</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+  <section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <h1>Welcome to Fountain Square Restaurant</h1>
+
+        <p>
+            Delicious local and continental meals prepared with passion,
+            served in a warm and elegant atmosphere.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#menu" class="btn-primary">View Menu</a>
+            <a href="#contact" class="btn-secondary">Reserve a Table</a>
+        </div>
+
+    </div>
+
+</section>
+<section class="menu">
+  <h2>Our Menu</h2>
+
+  <div class="menu-grid">
+
+  <div class="menu-card">
+    <img src="images/menu/chicken-shawarma.jpg" alt="Chicken Shawarma">
+    <h3>Chicken Shawarma</h3>
+    <p class="price">₵60</p>
+    <button class="order-btn" onclick="addToCart('Chicken Shawarma', 60)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/chicken-wings.jpg" alt="Chicken Wings">
+    <h3>Chicken Wings</h3>
+    <p class="price">₵40</p>
+    <button class="order-btn" onclick="addToCart('Chicken Wings', 40)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/rice-palava-sauce.jpg" alt="Rice + Palava Sauce">
+    <h3>Rice + Palava Sauce</h3>
+    <p class="price">₵40</p>
+    <button class="order-btn" onclick="addToCart('Rice + Palava Sauce', 40)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/fsr-special-jollof.jpg" alt="FSR Special Jollof">
+    <h3>FSR Special Jollof</h3>
+    <p class="price">₵45</p>
+    <button class="order-btn" onclick="addToCart('FSR Special Jollof', 45)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/special-waakye-set.jpg" alt="Special Waakye Set">
+    <h3>Special Waakye Set</h3>
+    <p class="price">₵65</p>
+    <button class="order-btn" onclick="addToCart('Special Waakye Set', 65)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/french-fries.jpg" alt="French Fries">
+    <h3>French Fries</h3>
+    <p class="price">₵40</p>
+    <button class="order-btn" onclick="addToCart('French Fries', 40)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/tz-special.jpg" alt="TZ Special">
+    <h3>TZ Special</h3>
+    <p class="price">₵45</p>
+    <button class="order-btn" onclick="addToCart('TZ Special', 45)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/special-banku.jpg" alt="Special Banku">
+    <h3>Special Banku</h3>
+    <p class="price">₵45</p>
+    <button class="order-btn" onclick="addToCart('Special Banku', 45)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/fufu.jpg" alt="Fufu">
+    <h3>Fufu</h3>
+    <p class="price">₵50</p>
+    <button class="order-btn" onclick="addToCart('Fufu', 50)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/beef-sauce.jpg" alt="Beef Sauce">
+    <h3>Beef Sauce</h3>
+    <p class="price">₵45</p>
+    <button class="order-btn" onclick="addToCart('Beef Sauce', 45)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/boiled-yam-plantain.jpg" alt="Boiled Yam / Plantain">
+    <h3>Boiled Yam / Plantain</h3>
+    <p class="price">₵45</p>
+    <button class="order-btn" onclick="addToCart('Boiled Yam / Plantain', 45)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/sauces-with-rice.jpg" alt="Sauces with Rice">
+    <h3>Sauces with Rice</h3>
+    <p class="price">₵45</p>
+    <button class="order-btn" onclick="addToCart('Sauces with Rice', 45)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/drinks.jpg" alt="Drinks">
+    <h3>Drinks</h3>
+    <p class="price">₵20</p>
+    <button class="order-btn" onclick="addToCart('Drinks', 20)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/prawns-starter.jpg" alt="Prawns Starter">
+    <h3>Prawns Starter</h3>
+    <p class="price">₵65 – ₵100</p>
+    <button class="order-btn" onclick="addToCart('Prawns Starter', 65)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/fruit-salad.jpg" alt="Fruit Salad">
+    <h3>Fruit Salad</h3>
+    <p class="price">₵17</p>
+    <button class="order-btn" onclick="addToCart('Fruit Salad', 17)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/salads.jpg" alt="Salads">
+    <h3>Salads</h3>
+    <p class="price">₵85</p>
+    <button class="order-btn" onclick="addToCart('Salads', 85)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/pastries-cakes.jpg" alt="Pastries / Cakes">
+    <h3>Pastries / Cakes</h3>
+    <p class="price">₵30</p>
+    <button class="order-btn" onclick="addToCart('Pastries / Cakes', 30)">Add to Cart</button>
+  </div>
+
+  <div class="menu-card">
+    <img src="images/menu/party-collection.jpg" alt="Party Collection">
+    <h3>Party Collection</h3>
+    <p class="price">₵3100</p>
+    <button class="order-btn" onclick="addToCart('Party Collection', 3100)">Add to Cart</button>
+  </div>
+
+</div>
+</section>
+<section class="about">
+  <h2>About Fountain Square Restaurant</h2>
+  <p>
+    Fountain Square Restaurant is a modern dining space dedicated to serving fresh,
+    delicious, and locally inspired meals. We combine traditional Ghanaian flavors
+    with modern culinary techniques to give you an unforgettable experience.
+  </p>
+</section>
+<section class="contact">
+  <h2>Contact & Reservations</h2>
+
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <input type="number" placeholder="Number of Guests" required>
+    <textarea placeholder="Your Message"></textarea>
+    <button type="submit">Book a Table</button>
+  </form>
+</section>
+
+ <footer>
+  <p>© 2026 Fountain Square Restaurant. All rights reserved.</p>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
